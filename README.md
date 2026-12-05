@@ -6,6 +6,94 @@ to be retrained with the same cadence, necessitating an end-to-end pipeline that
 
 In this project you will build such a pipeline.
 
+## Project Submission
+
+### Required Project Links
+
+- [GitHub Repository](https://github.com/bv6sr5kkpm-prog/Project-Build-an-ML-Pipeline-Starter)
+- [Weights & Biases Project](https://wandb.ai/otobar-western-governors-university/nyc_airbnb)
+
+### Project Overview
+
+This project implements an end-to-end machine learning pipeline for predicting short-term rental prices in NYC using a Random Forest regression model.
+
+The pipeline includes:
+- Data acquisition and exploratory data analysis
+- Data cleaning and preprocessing
+- Automated data validation
+- Stratified training, validation, and test data splitting
+- Random Forest model training
+- Hyperparameter optimization using Hydra
+- Model selection and test set evaluation
+- Model versioning and experiment tracking using MLflow and W&B
+- Pipeline releases and retraining on new data
+
+### Selected Production Model
+
+The best-performing model on the original dataset was selected based on the lowest validation Mean Absolute Error (MAE).
+
+| Hyperparameter | Selected Value |
+|---|---:|
+| Number of estimators | 100 |
+| Maximum depth | 15 |
+| Minimum samples split | 4 |
+| Minimum samples leaf | 3 |
+| Maximum features | 0.5 |
+| Random seed | 42 |
+
+The selected model is available in W&B as `random_forest_export:v3` with the `prod` alias.
+
+### Model Performance
+
+| Metric | Validation Set | Test Set |
+|---|---:|---:|
+| R² | 0.55192 | 0.56405 |
+| MAE | $34.13 | $33.85 |
+
+The validation and test results are comparable, indicating no obvious evidence of overfitting based on this comparison.
+
+### Pipeline Releases
+
+#### Version 1.0.0
+
+- Completed the initial machine learning pipeline.
+- Successfully trained and tested the production model using sample1.csv.
+- Detected invalid geographic coordinates when processing sample2.csv.
+
+[View Release 1.0.0](https://github.com/bv6sr5kkpm-prog/Project-Build-an-ML-Pipeline-Starter/releases/tag/1.0.0)
+
+#### Version 1.0.1
+
+- Added geographic boundary filtering to the data cleaning component.
+- Resolved the geographic validation failure encountered with sample2.csv.
+- Successfully passed all six data validation tests.
+- Successfully retrained and exported a new Random Forest model.
+
+[View Release 1.0.1](https://github.com/bv6sr5kkpm-prog/Project-Build-an-ML-Pipeline-Starter/releases/tag/1.0.1)
+
+### Updated Model Performance
+
+The updated pipeline was successfully executed using sample2.csv.
+
+| Validation Metric | Result |
+|---|---:|
+| R² | 0.57986 |
+| MAE | $32.42 |
+
+These results were obtained using a new data sample and are reported separately from the original production model.
+
+### Development Environment
+
+- Python 3.13
+- MLflow 3.3.2
+- Weights & Biases 0.24.1
+- Scikit-learn 1.7.2
+- Hydra 1.3.2
+- Conda
+- macOS
+
+The W&B SDK was upgraded from version 0.24.0 to 0.24.1 across all pipeline environments to address a known data upload issue.
+
 ## Table of contents
 
 - [Preliminary steps](#preliminary-steps)
