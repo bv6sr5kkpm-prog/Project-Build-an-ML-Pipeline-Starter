@@ -146,3 +146,6 @@ outputs/
 random_forest_dir/
 multirun/
 src/basic_cleaning/clean_sample.csv
+
+# Generated Random Forest configuration
+/rf_config.json
