@@ -267,3 +267,59 @@ Please, make sure all steps are using **the same** python version and that you h
 ## License
 
 [License](LICENSE.txt)
+
+
+## Reviewer Feedback and Resubmission Evidence
+
+The initial project submission passed 19 of 22 rubric requirements. The remaining three requirements were addressed by providing additional evidence from my project and reproducing the expected initial pipeline failure.
+
+### Q6 - Reference Dataset Alias
+
+The `reference` alias is assigned to `clean_sample.csv:v0`, which was originally generated using `sample1.csv`.
+
+The `reference` alias is assigned to `clean_sample.csv:v0`, which was originally generated using `sample1.csv`.
+
+The original reference dataset is intentionally preserved for statistical distribution testing. The `latest` alias now points to v2 following successful processing of the second data sample.
+
+![Q6 - Reference Dataset Alias](images/wandb-tag-data-test.png)
+
+### Q17 - Pipeline Lineage Visualization
+
+The following screenshot shows the artifact lineage from my project, `nyc_airbnb`, including data acquisition, cleaning data splitting, Random Forest training, model export, and production model testing.
+
+![Q17 - Pipeline Lineage](images/wandb-pipeline-graph.png)
+
+### Q19 - Expected Initial Pipeline Failure
+
+The initial failure was reproduced using GitHub release `1.0.0` and `sample2.csv` in the project to preserve the original project's artifact and production model.
+
+The data validation results were:
+
+| Metric | Result |
+| --- | --- |
+| Pipeline version | 1.0.0 |
+| Dataset | sample2.csv |
+| Records evaluated | 46,428 |
+| Tests passed | 5 |
+| Tests failed | 1 |
+| Failed test | test_proper_boundaries |
+| Invalid geographic records | 1 |
+| Expected error | AssertionError |
+
+![Q19 - Expected Pipeline Failure](images/sample2-initial-failure.png)
+
+The geographic validation failure demonstrates that the
+automated data quality checks correctly detect properties
+outside the permitted NYC geographic boundaries.
+
+This issue was resolved in release `1.0.1` by adding
+longitude and latitude filtering to the basic cleaning step.
+The corrected release successfully passed all six data
+validation tests and trained a new Random Forest model.
+
+### Project Links
+
+- [GitHub Repository](https://github.com/bv6sr5kkpm-prog/Project-Build-an-ML-Pipeline-Starter)
+- [Original W&B Project](https://wandb.ai/otobar-western-governors-university/nyc_airbnb)
+- [Release 1.0.0](https://github.com/bv6sr5kkpm-prog/Project-Build-an-ML-Pipeline-Starter/releases/tag/1.0.0)
+- [Release 1.0.1](https://github.com/bv6sr5kkpm-prog/Project-Build-an-ML-Pipeline-Starter/releases/tag/1.0.1)
